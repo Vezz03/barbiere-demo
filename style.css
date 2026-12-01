@@ -1,0 +1,155 @@
+/*
+  CSS = lo STILE della pagina.
+  Ogni regola dice: "a questi elementi (selettore) dai questo aspetto".
+*/
+
+/* --- Variabili: cambi un colore qui e cambia in tutto il sito --- */
+:root {
+  --nero: #141210;
+  --nero-chiaro: #1f1c19;
+  --crema: #f6f1e9;
+  --oro: #c8963e;
+  --oro-scuro: #a97a2c;
+  --testo: #2b2622;
+  --grigio: #6e665e;
+  --raggio: 12px;
+}
+
+/* --- Reset di base --- */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: "Inter", system-ui, sans-serif;
+  color: var(--testo);
+  background: var(--crema);
+  line-height: 1.6;
+}
+h1, h2, h3 { font-family: "Playfair Display", Georgia, serif; line-height: 1.15; }
+a { color: inherit; text-decoration: none; }
+
+/* Contenitore centrato con margini laterali */
+.container { width: min(1100px, 100% - 32px); margin-inline: auto; }
+
+/* --- Bottoni --- */
+.btn {
+  display: inline-block;
+  background: var(--oro);
+  color: var(--nero);
+  font-weight: 600;
+  padding: 14px 28px;
+  border-radius: 999px;
+  border: 2px solid var(--oro);
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background .2s, transform .2s;
+}
+.btn:hover { background: var(--oro-scuro); border-color: var(--oro-scuro); transform: translateY(-2px); }
+.btn--small { padding: 8px 18px; font-size: .9rem; }
+.btn--ghost { background: transparent; color: var(--crema); border-color: var(--crema); }
+.btn--ghost:hover { background: var(--crema); color: var(--nero); border-color: var(--crema); }
+.btn--ghost-dark { background: transparent; color: var(--nero); border-color: var(--nero); }
+.btn--ghost-dark:hover { background: var(--nero); color: var(--crema); border-color: var(--nero); }
+.btn--full { width: 100%; }
+
+/* --- Header --- */
+.header {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 10;
+  background: rgba(20, 18, 16, .92);
+  backdrop-filter: blur(8px);
+  color: var(--crema);
+}
+.header__inner { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+.logo { font-family: "Playfair Display", serif; font-size: 1.6rem; font-weight: 800; }
+.logo span { color: var(--oro); }
+.nav { display: flex; align-items: center; gap: 28px; }
+.nav a:not(.btn):hover { color: var(--oro); }
+
+.menu-toggle { display: none; background: none; border: 0; cursor: pointer; padding: 8px; }
+.menu-toggle span { display: block; width: 24px; height: 2px; background: var(--crema); margin: 5px 0; transition: .3s; }
+
+/* --- Hero --- */
+.hero {
+  min-height: 100vh;
+  display: flex; align-items: center;
+  color: var(--crema);
+  /* Sfondo fatto solo con CSS: sfumature al posto di una foto */
+  background:
+    radial-gradient(circle at 80% 20%, rgba(200, 150, 62, .25), transparent 45%),
+    repeating-linear-gradient(135deg, #1a1714 0 22px, #171412 22px 44px);
+  padding-top: 68px;
+}
+.hero__eyebrow { color: var(--oro); text-transform: uppercase; letter-spacing: .15em; font-size: .85rem; font-weight: 600; margin-bottom: 16px; }
+.hero h1 { font-size: clamp(2.6rem, 7vw, 5rem); margin-bottom: 20px; }
+.hero__text { max-width: 520px; font-size: 1.15rem; color: #d8d0c4; margin-bottom: 32px; }
+.hero__actions { display: flex; gap: 14px; flex-wrap: wrap; }
+
+/* --- Sezioni --- */
+.section { padding: 96px 0; }
+.section--dark { background: var(--nero); color: var(--crema); }
+.section--accent { background: var(--nero-chiaro); color: var(--crema); }
+.section__title { font-size: clamp(2rem, 4vw, 2.8rem); margin-bottom: 10px; }
+.section__subtitle { color: var(--grigio); margin-bottom: 40px; }
+.section--accent .section__subtitle { color: #b8afa3; }
+
+/* --- Listino --- */
+.prices { display: grid; gap: 14px; }
+.price {
+  display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  background: #fff; padding: 20px 24px; border-radius: var(--raggio);
+  border: 1px solid #e7dfd3;
+}
+.price h3 { font-size: 1.2rem; }
+.price p { color: var(--grigio); font-size: .95rem; }
+.price__value { font-family: "Playfair Display", serif; font-size: 1.6rem; font-weight: 800; color: var(--oro-scuro); white-space: nowrap; }
+.price--highlight { border: 2px solid var(--oro); background: #fffaf1; }
+
+/* --- Perché noi --- */
+.features { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; margin-top: 40px; }
+.feature { background: var(--nero-chiaro); padding: 32px; border-radius: var(--raggio); border: 1px solid #2e2a25; }
+.feature__icon { font-size: 2rem; margin-bottom: 14px; }
+.feature h3 { margin-bottom: 8px; color: var(--oro); }
+.feature p { color: #cfc6b9; }
+
+/* --- Orari --- */
+.two-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+.hours { list-style: none; margin-top: 24px; }
+.hours li { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid #e0d7ca; }
+.hours li.oggi { font-weight: 600; color: var(--oro-scuro); }
+.hours li.oggi span:first-child::after { content: " · oggi"; font-size: .8rem; }
+.address { font-size: 1.2rem; margin: 24px 0; }
+
+/* --- Form prenotazione --- */
+.booking { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; max-width: 640px; }
+.booking label { display: flex; flex-direction: column; gap: 6px; font-weight: 500; font-size: .95rem; }
+.booking input, .booking select {
+  padding: 13px 14px; border-radius: 8px; border: 1px solid #3a352f;
+  background: var(--nero); color: var(--crema); font: inherit;
+  color-scheme: dark;
+}
+.booking input:focus, .booking select:focus { outline: 2px solid var(--oro); border-color: transparent; }
+.booking .btn, .booking__msg { grid-column: 1 / -1; }
+.booking__msg { color: var(--oro); min-height: 1.5em; }
+
+/* --- Footer --- */
+.footer { background: var(--nero); color: #9c9388; text-align: center; padding: 32px 0; font-size: .9rem; }
+.footer__credit { margin-top: 4px; font-size: .8rem; opacity: .7; }
+
+/*
+  --- RESPONSIVE: regole che valgono solo su schermi piccoli (telefono) ---
+*/
+@media (max-width: 760px) {
+  .menu-toggle { display: block; }
+  .nav {
+    position: absolute; top: 68px; left: 0; right: 0;
+    flex-direction: column; gap: 0;
+    background: var(--nero);
+    max-height: 0; overflow: hidden; transition: max-height .3s;
+  }
+  .nav a { padding: 16px; width: 100%; text-align: center; }
+  .nav .btn { width: auto; margin: 8px 0 20px; }
+  .nav.aperto { max-height: 400px; }
+
+  .two-cols, .booking { grid-template-columns: 1fr; gap: 40px; }
+  .booking { gap: 18px; }
+  .section { padding: 72px 0; }
+}

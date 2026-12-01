@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<!--
+  HTML = la STRUTTURA della pagina (cosa c'è: titoli, testi, bottoni).
+  Lo stile (colori, spazi) sta in style.css, il comportamento in script.js.
+-->
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <!-- Questa riga fa funzionare bene il sito sul telefono -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Barberia Il Baffo — Barbiere a Milano</title>
+  <!-- Descrizione che Google mostra nei risultati di ricerca -->
+  <meta name="description" content="Taglio, barba e rasatura tradizionale. Prenota su WhatsApp in 30 secondi.">
+
+  <!-- Font da Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== MENU IN ALTO ===== -->
+  <header class="header">
+    <div class="container header__inner">
+      <a href="#" class="logo">Il <span>Baffo</span></a>
+
+      <!-- Bottone "hamburger" visibile solo su telefono -->
+      <button class="menu-toggle" aria-label="Apri menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav">
+        <a href="#servizi">Servizi</a>
+        <a href="#chi-siamo">Chi siamo</a>
+        <a href="#orari">Orari</a>
+        <a href="#prenota" class="btn btn--small">Prenota</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== HERO: la prima cosa che si vede ===== -->
+    <section class="hero">
+      <div class="container hero__content">
+        <p class="hero__eyebrow">Barberia dal 1998 · Milano</p>
+        <h1>Taglio e barba<br>come si deve.</h1>
+        <p class="hero__text">Rasatura col panno caldo, tagli classici e moderni, zero fretta.
+          Prenoti su WhatsApp in 30 secondi.</p>
+        <div class="hero__actions">
+          <a href="#prenota" class="btn">Prenota ora</a>
+          <a href="#servizi" class="btn btn--ghost">Vedi il listino</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== LISTINO SERVIZI ===== -->
+    <section id="servizi" class="section">
+      <div class="container">
+        <h2 class="section__title">Servizi e prezzi</h2>
+        <p class="section__subtitle">Prezzi chiari, niente sorprese.</p>
+
+        <div class="prices">
+          <div class="price">
+            <div>
+              <h3>Taglio uomo</h3>
+              <p>Shampoo, taglio e styling</p>
+            </div>
+            <span class="price__value">18€</span>
+          </div>
+          <div class="price">
+            <div>
+              <h3>Barba</h3>
+              <p>Rifinitura con panno caldo e oli</p>
+            </div>
+            <span class="price__value">12€</span>
+          </div>
+          <div class="price price--highlight">
+            <div>
+              <h3>Taglio + Barba</h3>
+              <p>Il nostro servizio più richiesto</p>
+            </div>
+            <span class="price__value">26€</span>
+          </div>
+          <div class="price">
+            <div>
+              <h3>Rasatura tradizionale</h3>
+              <p>Con rasoio a mano libera</p>
+            </div>
+            <span class="price__value">20€</span>
+          </div>
+          <div class="price">
+            <div>
+              <h3>Taglio bambino</h3>
+              <p>Fino a 12 anni</p>
+            </div>
+            <span class="price__value">13€</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CHI SIAMO / PERCHÉ NOI ===== -->
+    <section id="chi-siamo" class="section section--dark">
+      <div class="container">
+        <h2 class="section__title">Perché sceglierci</h2>
+        <div class="features">
+          <div class="feature">
+            <div class="feature__icon">✂️</div>
+            <h3>25 anni di mestiere</h3>
+            <p>Tecniche classiche e tagli di tendenza, fatti con calma e precisione.</p>
+          </div>
+          <div class="feature">
+            <div class="feature__icon">📱</div>
+            <h3>Prenoti in 30 secondi</h3>
+            <p>Niente attese al telefono: scegli giorno e ora e ci scrivi su WhatsApp.</p>
+          </div>
+          <div class="feature">
+            <div class="feature__icon">☕</div>
+            <h3>Caffè offerto</h3>
+            <p>Un posto dove stare bene, non solo dove tagliarsi i capelli.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ORARI E INDIRIZZO ===== -->
+    <section id="orari" class="section">
+      <div class="container two-cols">
+        <div>
+          <h2 class="section__title">Orari</h2>
+          <!-- Lo script evidenzia in automatico il giorno di oggi -->
+          <ul class="hours">
+            <li data-day="1"><span>Lunedì</span><span>Chiuso</span></li>
+            <li data-day="2"><span>Martedì</span><span>9:00 – 19:30</span></li>
+            <li data-day="3"><span>Mercoledì</span><span>9:00 – 19:30</span></li>
+            <li data-day="4"><span>Giovedì</span><span>9:00 – 19:30</span></li>
+            <li data-day="5"><span>Venerdì</span><span>9:00 – 20:00</span></li>
+            <li data-day="6"><span>Sabato</span><span>8:30 – 18:00</span></li>
+            <li data-day="0"><span>Domenica</span><span>Chiuso</span></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="section__title">Dove siamo</h2>
+          <p class="address">Via Esempio 12<br>20100 Milano (MI)</p>
+          <a class="btn btn--ghost-dark" target="_blank" rel="noopener"
+             href="https://www.google.com/maps/search/?api=1&query=Milano">
+            Apri in Google Maps
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PRENOTAZIONE (manda un messaggio WhatsApp) ===== -->
+    <section id="prenota" class="section section--accent">
+      <div class="container">
+        <h2 class="section__title">Prenota il tuo posto</h2>
+        <p class="section__subtitle">Compila e premi invio: si apre WhatsApp con il messaggio già scritto.</p>
+
+        <form class="booking" id="booking-form">
+          <label>
+            Nome
+            <input type="text" name="nome" required placeholder="Mario">
+          </label>
+          <label>
+            Servizio
+            <select name="servizio" required>
+              <option>Taglio uomo</option>
+              <option>Barba</option>
+              <option selected>Taglio + Barba</option>
+              <option>Rasatura tradizionale</option>
+              <option>Taglio bambino</option>
+            </select>
+          </label>
+          <label>
+            Giorno
+            <input type="date" name="giorno" required>
+          </label>
+          <label>
+            Ora
+            <input type="time" name="ora" required min="08:30" max="20:00" step="900">
+          </label>
+          <button type="submit" class="btn btn--full">Invia su WhatsApp</button>
+          <p class="booking__msg" id="booking-msg" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© <span id="year"></span> Barberia Il Baffo · Via Esempio 12, Milano</p>
+      <p class="footer__credit">Sito demo realizzato da Vezzone</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
